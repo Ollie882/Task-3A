@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Helps mobile browsers scale the layout properly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediHealth Appointments</title>
+
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+    <!-- Main heading: clear and descriptive -->
+    <h1>MediHealth Appointments</h1>
+
+    <!-- Appointment form -->
+    <form id="appointment-form" method="post" action="/appointments" aria-describedby="form-desc">
+
+        <!-- Short helper text for screen readers -->
+        <p id="form-desc" class="visually-hidden">
+            Use this form to book a new medical appointment. All required fields are marked.
+        </p>
+
+        <!-- Patient info group -->
+        <fieldset>
+            <legend>Patient information</legend>
+
+            <!-- Patient name -->
+            <label for="nameInput">Patient name</label>
+            <input id="nameInput" name="patient_name" type="text" required autocomplete="name">
+
+            <!-- Appointment date -->
+            <label for="dateInput">Appointment date</label>
+            <input id="dateInput" name="booking_date" type="datetime-local" required>
+
+            <!-- Previous medical problems -->
+            <label for="previous_problems">
+                Previous problems
+            </label>
+            <input id="previous_problems"
+                name="previous_problems"
+                type="text"
+                placeholder="List items separated by commas"
+                aria-describedby="problems-help">
+
+            <!-- Helper text improves clarity -->
+            <small id="problems-help">
+                Example: Asthma, High blood pressure, Migraines
+            </small>
+        </fieldset>
+
+        <!-- Contact details group -->
+        <fieldset>
+            <legend>Contact details</legend>
+
+            <!-- Phone number -->
+            <label for="phoneInput">Phone number</label>
+            <input id="phoneInput"
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                inputmode="tel">
+
+            <!-- Email -->
+            <label for="emailInput">Email</label>
+            <input id="emailInput"
+                name="email"
+                type="email"
+                required
+                autocomplete="email">
+
+            <!-- Address -->
+            <label for="patient_address">Address</label>
+            <input id="patient_address"
+                name="patient_address"
+                type="text"
+                required
+                autocomplete="street-address">
+        </fieldset>
+
+        <!-- Emergency information group -->
+        <fieldset>
+            <legend>Emergency information</legend>
+
+            <!-- Next of kin -->
+            <label for="next_kin">Next of kin</label>
+            <input id="next_kin"
+                name="next_kin"
+                type="text"
+                required
+                autocomplete="name">
+        </fieldset>
+
+        <!-- Submit button -->
+        <button type="submit">Book appointment</button>
+
+    </form>
+
+    <!-- Appointment list heading -->
+    <h2>All appointments</h2>
+
+    <!-- List will be populated by JavaScript -->
+    <ul id="appointments-list"></ul>
+
+    <!-- Main script file -->
+    <script src="static/app.js"></script>
+</body>
+</html>
